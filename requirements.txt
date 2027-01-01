@@ -1,0 +1,10 @@
+# Libraries for the website (app.py), for Python 3.13
+# scikit-learn and xgboost must stay at these versions, because the model was saved with them
+# the design was tested with this version of streamlit
+streamlit==1.69.0
+scikit-learn==1.6.1
+xgboost==3.4.1
+joblib
+pandas>=2.2.3,<3
+numpy>=2.1,<2.4
+scipy>=1.15,<1.17

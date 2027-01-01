@@ -1,0 +1,180 @@
+/* The design of the website.
+   The page looks like the road signs of Accra, over a picture of the city from the air.
+   Overpass is the typeface of road signs. */
+@import url("https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap");
+
+:root {
+  --shade: 4, 33, 25;      /* dark green over the city, so that white text can be read */
+  --sign: #00573a;         /* green of the direction signs */
+  --taxi: #ffc21a;         /* yellow of the taxis and the warning signs */
+  --ink: #12261f;          /* text on white */
+  --field: #eef3f0;        /* boxes that the user fills in */
+  --edge: #b9c9c1;         /* line around the boxes */
+  --road: #3b4643;         /* road surface in the charts */
+}
+
+/* ---------- The city behind the page ---------- */
+.stApp { background: rgb(var(--shade)); overflow: hidden; }
+.stApp::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background:
+    linear-gradient(100deg, rgba(var(--shade), .86) 0%, rgba(var(--shade), .7) 42%, rgba(var(--shade), .26) 100%),
+    var(--picture, none) center / cover no-repeat;
+  animation: drift 80s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: none; } to { transform: scale(1.07) translate(-1.6%, 1.2%); } }
+
+.st-key-city { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.st-key-city * { position: static !important; max-height: none !important; }
+.st-key-city video {
+  position: absolute !important; inset: 0; width: 100%; height: 100% !important;
+  object-fit: cover; border-radius: 0 !important;
+}
+.st-key-city video::-webkit-media-controls { display: none !important; }
+.st-key-city::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(var(--shade), .86) 0%, rgba(var(--shade), .7) 42%, rgba(var(--shade), .26) 100%);
+}
+
+/* ---------- The page ---------- */
+[data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stMainBlockContainer"], .block-container { max-width: 1240px; padding: 2.4rem 2.5rem 2.5rem; }
+[data-testid="stHeader"] * { color: #fff; }
+.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp dt, .stApp dd, .stApp span:not([data-testid="stIconMaterial"]),
+.stApp label, .stApp input, .stApp button, .stApp textarea, [role="listbox"], [role="option"], [role="option"] * {
+  font-family: Overpass, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+[role="option"] { font-size: 1rem; }
+.st-key-page, .st-key-facts, .st-key-foot { position: relative; z-index: 1; }
+
+.st-key-page {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 448px;
+  grid-template-rows: auto 1fr;
+  gap: 30px 64px;
+  align-items: start;
+}
+.st-key-page > * { grid-column: 1; width: 100% !important; min-width: 0; }
+.st-key-page > :has(.st-key-details), .st-key-page > .st-key-details { grid-column: 2; grid-row: 1 / span 2; }
+
+.st-key-intro { gap: .9rem; padding-top: 10px; }
+.st-key-intro h1 {
+  max-width: 11.5em; margin: 0; padding: 0; color: #fff;
+  font-size: clamp(2.5rem, 4.9vw, 4.35rem); font-weight: 900; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance;
+}
+.st-key-intro p { max-width: 34em; margin-top: .4rem; color: #fff; font-size: 1.25rem; line-height: 1.45; }
+
+/* ---------- The form, a white sign ---------- */
+.st-key-details {
+  gap: .5rem; padding: 26px 30px 28px; border-radius: 18px; background: #fff;
+  box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 9px var(--sign), 0 22px 60px rgba(0, 0, 0, .38);
+}
+.st-key-details [data-testid="stForm"] { padding: 0; border: 0; }
+.st-key-details [data-testid="stForm"] [data-testid="stVerticalBlock"] { gap: .8rem; }
+.st-key-details [data-testid="stWidgetLabel"] p { color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+.st-key-details [data-testid="stElementContainer"] { width: 100% !important; }
+.st-key-details [data-testid="stSelectbox"] [role="group"],
+.st-key-details [data-baseweb="select"] > div,
+.st-key-details [data-testid="stNumberInputContainer"] {
+  min-height: 46px; border: 1.5px solid var(--edge) !important; border-radius: 9px; background: var(--field) !important; color: var(--ink);
+}
+.st-key-details [data-testid="stSelectbox"] [role="group"]:focus-within,
+.st-key-details [data-baseweb="select"] > div:focus-within,
+.st-key-details [data-testid="stNumberInputContainer"]:focus-within {
+  border-color: var(--sign) !important; box-shadow: 0 0 0 3px rgba(0, 87, 58, .22);
+}
+.st-key-details [data-testid="stNumberInputContainer"] * { border-color: transparent; background-color: transparent; }
+.st-key-details input { color: var(--ink) !important; font-size: 1.05rem; }
+.st-key-details [data-testid="stNumberInputContainer"] input { min-height: 43px; }
+.st-key-details input::placeholder { color: #55665e !important; opacity: 1; }
+.st-key-details [data-testid="InputInstructions"] { display: none; }
+
+.st-key-details [data-testid="stRadio"], .st-key-details [data-testid="stRadio"] > div { width: 100%; }
+.st-key-details [role="radiogroup"] { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.st-key-details [role="radiogroup"] > * {
+  position: relative; margin: 0; padding: 9px 12px; border: 1.5px solid var(--edge); border-radius: 9px; background: #fff;
+}
+.st-key-details [role="radiogroup"] > * label { margin: 0; padding: 0; }
+.st-key-details [role="radiogroup"] label::after { content: ""; position: absolute; inset: 0; }   /* the whole box can be pressed */
+.st-key-details [role="radiogroup"] p { color: var(--ink); font-size: 1rem; line-height: 1.3; }
+.st-key-details [data-testid="stCaptionContainer"] { opacity: 1 !important; }
+.st-key-details [data-testid="stCaptionContainer"] p { color: #4c5d55; font-size: .9rem; }
+.st-key-details [role="radiogroup"] > :hover { border-color: var(--sign); }
+.st-key-details [role="radiogroup"] > :has(input:checked) { border-color: var(--sign); background: #e4f1ea; box-shadow: inset 0 0 0 1px var(--sign); }
+.st-key-details [role="radiogroup"] > :has(input:focus-visible) { outline: 3px solid rgba(0, 87, 58, .4); outline-offset: 2px; }
+
+.st-key-details [data-testid="stFormSubmitButton"], .st-key-details [data-testid="stFormSubmitButton"] > div { width: 100% !important; }
+.st-key-details [data-testid="stFormSubmitButton"] button {
+  width: 100%; min-height: 54px; margin-top: 4px; border: 0; border-radius: 9px;
+  background: var(--taxi); color: #1c1500; box-shadow: 0 3px 0 #b98500; transition: transform .1s, box-shadow .1s;
+}
+.st-key-details [data-testid="stFormSubmitButton"] button p { color: #1c1500; font-size: 1.25rem; font-weight: 800; }
+.st-key-details [data-testid="stFormSubmitButton"] button:hover { background: #ffd04d; }
+.st-key-details [data-testid="stFormSubmitButton"] button:active { transform: translateY(3px); box-shadow: none; }
+.st-key-details [data-testid="stFormSubmitButton"] button:focus-visible { outline: 4px solid var(--sign); outline-offset: 3px; }
+
+/* ---------- The answer, a green direction sign ---------- */
+.sign, .notice { max-width: 660px; border-radius: 18px; animation: arrive .35s ease-out both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.sign {
+  padding: 30px 34px 28px; background: var(--sign); color: #fff;
+  box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 9px #fff, 0 22px 60px rgba(0, 0, 0, .38);
+}
+.sign h2 { margin: 0; padding: 0; color: #fff; font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
+.sign p { margin: 4px 0 0; color: #fff; font-size: 1.05rem; line-height: 1.45; }
+.sign dl { margin: 18px 0 16px; padding: 0; }
+.sign dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; padding: 12px 0 8px; border-top: 2px solid rgba(255, 255, 255, .55); }
+.sign dl > div:last-child { border-bottom: 2px solid rgba(255, 255, 255, .55); }
+.sign dt { color: #fff; font-size: 1.15rem; font-weight: 600; }
+.sign dd { margin: 0; padding: 0; color: #fff; font-size: clamp(2.3rem, 4vw, 3.1rem); font-weight: 900; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+
+/* ---------- The notice, a yellow warning sign ---------- */
+.notice {
+  margin-top: 6px; padding: 24px 30px 22px; background: var(--taxi); color: #1c1500;
+  box-shadow: inset 0 0 0 5px var(--taxi), inset 0 0 0 8px #1c1500, 0 22px 60px rgba(0, 0, 0, .38);
+}
+.notice h2 { margin: 0 0 6px; padding: 0; color: #1c1500; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+.notice ul { margin: 0; padding-left: 1.2em; }
+.notice li { margin: 0; color: #1c1500; font-size: 1.05rem; line-height: 1.4; }
+
+/* ---------- The facts, with bars drawn as roads ---------- */
+.st-key-facts { margin-top: 3.5rem; padding: 38px 42px 34px; border-radius: 18px; background: #fff; box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
+.st-key-facts [data-testid="stHtml"] { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 64px; }
+.st-key-facts h2 { margin: 0 0 6px; padding: 0; color: var(--ink); font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.st-key-facts p { margin: 0 0 18px; color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+.st-key-facts .roads { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+.st-key-facts .roads li { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin: 0; padding: 0; color: var(--ink); font-size: 1.02rem; }
+.roads b { font-weight: 800; }
+.roads i {
+  grid-column: 1 / -1; display: block; height: 20px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, #fff 10px 26px, transparent 26px 34px) center / 100% 2px no-repeat, var(--road);
+}
+
+.st-key-foot { margin-top: 1.5rem; }
+.st-key-foot p { max-width: 60em; margin: 0 0 6px; color: #fff; font-size: 1rem; line-height: 1.5; }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1040px) {
+  .st-key-page { display: flex !important; gap: 22px; }
+  .sign, .notice { max-width: none; }
+}
+@media (max-width: 760px) {
+  [data-testid="stMainBlockContainer"], .block-container { padding: 3.5rem .85rem 2rem; }
+  .stApp::before { background:
+      linear-gradient(180deg, rgba(var(--shade), .6) 0%, rgba(var(--shade), .76) 100%),
+      var(--picture, none) 58% center / cover no-repeat; animation: none; }
+  .st-key-intro p { font-size: 1.12rem; }
+  .st-key-details { padding: 26px 20px 26px; }
+  .st-key-details [role="radiogroup"] > * { padding: 9px 8px; }
+  .st-key-details [role="radiogroup"] p { font-size: .95rem; }
+  .sign { padding: 28px 26px 26px; }
+  .sign dl > div { display: block; }
+  .st-key-facts { margin-top: 1.5rem; padding: 28px 22px; }
+  .st-key-facts [data-testid="stHtml"] { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stApp::before, .sign, .notice { animation: none; }
+  .st-key-city { display: none; }
+}
