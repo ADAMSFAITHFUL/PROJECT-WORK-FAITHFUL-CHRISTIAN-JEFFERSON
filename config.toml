@@ -1,0 +1,10 @@
+# The main colours of the website. The rest of the design is in style.css.
+[theme]
+base = "light"
+primaryColor = "#00573a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef3f0"
+textColor = "#12261f"
+
+[client]
+toolbarMode = "minimal"
